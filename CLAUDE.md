@@ -20,10 +20,11 @@ Directories use zero-padded numbers: `week-01`, `day-01`, `prob-set-01`.
 Tests live in a `tests/` folder INSIDE each prob-set. Run one set with one path:
 
 ```bash
-uv run pytest week-05/day-01/prob-set-01
+just test week-05/day-01/prob-set-01
+just test-all    # every set, one pytest run each, 10s limit per set
 ```
 
-Run tests per prob-set, NOT the whole repo — `uv run pytest` at the root
+Run tests per prob-set, NOT the whole repo — one `pytest` at the root
 collides on duplicate `test_probNN.py` module names across sets.
 Each `tests/` has a `conftest.py` that puts the parent prob-set dir on `sys.path`,
 so tests import `from probNN import probNN` (and `from references import Node`) with
@@ -39,7 +40,8 @@ Shared classes (`Node`, `Villager`, `Player`, …) live in one central repo-root
 
 ## Python Version
 
-Managed by `uv`. Version pinned in `.python-version`. Run `uv python pin X.Y` to change.
+No venv. The `justfile` gets Python and pytest from Nix (`nix shell nixpkgs#python3Packages.pytest`),
+so the version is whatever nixpkgs ships.
 
 ## Problem Set Markdown
 
@@ -47,7 +49,7 @@ Each `prob-set-XX/` has a `problem-set.md` with the full problem descriptions. N
 
 ## Key Rules
 
-- Always use `uv run` — not `python` directly
+- Run tests through `just` — no `uv run`, no `.venv`
 - Zero-padded directory names only (`week-01` not `week-1`)
 - One function per `probXX.py` file matching the problem signature exactly
 - Skip `probXX.py` for debugging/review problems (no implementation file needed); delete if one already exists
