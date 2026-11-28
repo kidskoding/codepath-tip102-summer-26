@@ -1,13 +1,13 @@
 ---
 name: format-problem-set
-description: Use when given raw copy-pasted problem set text (from CodePath, LeetCode, HackerRank, etc.) and asked to create a structured markdown file. Triggers on phrases like "make a problem set", "format this into markdown", "create a problem file", or when raw problem text is pasted alongside a request to save/format it.
+description: Use when given raw copy-pasted problem set text (from CodePath, LeetCode, HackerRank, etc.) and asked to create a structured Typst problem set. Triggers on phrases like "make a problem set", "format this into typst", "create a problem file", or when raw problem text is pasted alongside a request to save/format it.
 ---
 
 # Format Problem Set
 
 ## Overview
 
-Convert raw copy-pasted problem text into a clean, structured markdown file formatted like a HackerRank/CodePath problem set. One problem per `##` section, consistent structure throughout.
+Convert raw copy-pasted problem text into a clean, structured Typst file (`problem-set.typ`) formatted like a HackerRank/CodePath problem set. One problem per `=` heading, consistent structure throughout.
 
 ## Non-algorithmic problems → mark (SKIPPED), no stub
 
@@ -18,7 +18,7 @@ problems ("compare your solution to the one below", "which do you prefer?",
 "answer" is prose rather than code.
 
 For a skipped problem:
-- In `problem-set.md`, title it `## Problem N: [Title] (SKIPPED)` and keep a short
+- In `problem-set.typ`, title it `= Problem N: [Title] (SKIPPED)` and keep a short
   Description so the numbering stays intact, but DO NOT add a Function Signature,
   Examples, or Constraints section. A one-line note like
   `_Discussion/comparison problem — no implementation._` is enough.
@@ -32,7 +32,7 @@ it normally; the discussion prompt is just dropped.
 **Exception — code-along problems get a starter file.** Some problems have no
 function but DO ask the student to write code: instantiate an object, update an
 attribute, link nodes by hand, build a tree from given nodes. Mark these `(SKIPPED)`
-in `problem-set.md` the same way (no test is possible), but still create
+in `problem-set.typ` the same way (no test is possible), but still create
 `probNN.py` holding the problem's starter code: the given class (or
 `from references import Node`), any setup carried over from the previous problem,
 and a `# ... here` comment saying what to write. Never leave a `probNN.py` blank.
@@ -53,63 +53,65 @@ tom_nook.next = tommy
 
 Save to the most relevant path in the project. Default:
 ```
-week-XX/day-XX/prob-set-XX/problem-set.md
+week-XX/day-XX/prob-set-XX/problem-set.typ
 ```
 Ask user if path is unclear.
 
-## Markdown Template
+## Typst Template
 
-```markdown
-# Problem Set: [Topic] — Week X, Day X
+The file imports the shared template in `typst/template.typ`, which adds the title,
+a clickable table of contents of every `= Problem` heading, a divider line before each problem,
+and renders ```` ```mermaid ```` blocks as diagrams. Build the PDF with
+`just pdf week-XX/day-XX/prob-set-XX`.
 
----
+````typst
+#import "/typst/template.typ": problem-set
+#show: problem-set.with(title: "Problem Set: [Topic] — Week X, Day X")
 
-## Problem N: [Title]
-
-### Description
-
+= Problem N: [Title]
+== Description
 [Problem description written in second-person, present tense. Clean prose, no raw formatting artifacts from the source.]
 
-**A solution is considered valid if:**
+*A solution is considered valid if:*
 - Condition 1
 - Condition 2
 
-### Function Signature
-
+== Function Signature
 ```python
 def probNN(param: type) -> return_type:
     pass
 ```
 
+*Example 1:*
+
+```
+Input:  ...
+Output: ...
+```
+
+*Example 2:*
+
+```
+Input:  ...
+Output: ...
+```
+
+== Constraints
+- Constraint 1 (if stated)
+````
+
 **Always name the function `probNN` (matching the problem number), even when the
 problem says "write a function `foo()`".** Keep the param names exactly as given —
 only the name is overridden — and type-hint every param and the return.
 
-### Examples
-
-**Example 1:**
-```
-Input:  ...
-Output: ...
-```
-
-**Example 2:**
-```
-Input:  ...
-Output: ...
-```
-
-### Constraints
-
-- Constraint 1 (if stated)
-
----
-```
+Typst is not Markdown. Bold is `*x*`, italic is `_x_`. Outside code spans, escape
+`\#`, `\$`, `\@`, `\<`, `\*` and `\_` — a bare `@word` is a reference and fails to
+compile. Run `just pdf` after writing to confirm it builds.
 
 ## Single-problem folders: `demo-problem/` and `mock-interview/`
 
 These folders hold ONE problem each, not a set. They get `probNN.md` (not
-`problem-set.md`), plus `probNN.py` and `tests/` in the same folder:
+`problem-set.typ`), plus `probNN.py` and `tests/` in the same folder:
 
 ```
 week-XX/day-XX/demo-problem/
@@ -141,12 +143,12 @@ otherwise identical (Source line included).
 
 ## Also create probNN.py stub files
 
-After writing `problem-set.md`, create one `probNN.py` solution stub per problem
+After writing `problem-set.typ`, create one `probNN.py` solution stub per problem
 in the SAME `prob-set-XX/` dir (zero-padded, matching the problem number):
 
 ```
 week-XX/day-XX/prob-set-XX/
-  problem-set.md
+  problem-set.typ
   prob01.py
   prob02.py
   ...
@@ -174,7 +176,7 @@ Rules for stubs:
   `pass` stub. Create stubs for problem numbers with no file, AND fill any existing
   `probNN.py` that is empty or whitespace-only (a blank file breaks the test
   import). Never leave a `probNN.py` blank.
-- One file per problem, `probNN` matching the `## Problem N` number.
+- One file per problem, `probNN` matching the `= Problem N` number.
 - **Both the FILE and the FUNCTION are named `probNN` by problem number — ignore what
   the problem calls the function.** "Write a function `welcome(name)`" → file
   `prob01.py` holding `def prob01(name):`. Not `welcome.py`, not `def welcome`.
@@ -186,7 +188,7 @@ Rules for stubs:
   that can be empty is `Node | None` / `TreeNode | None` (import the class from
   `references`); a function that only prints returns `-> None`; a value of mixed
   types (e.g. room numbers that are `int` or `str`) is `int | str`. Use the SAME
-  hinted signature in the `problem-set.md` Function Signature block and the stub.
+  hinted signature in the `problem-set.typ` Function Signature block and the stub.
   If the source already has hints, keep them.
 - **Two exceptions to the `probNN` name.** (1) Class-DEFINITION problems: methods keep
   their given names (`def set_catchphrase(self, ...)`) — `probNN` names a module-level
@@ -229,12 +231,12 @@ week-XX/day-XX/prob-set-XX/
 
 ## Then generate the tests
 
-After `problem-set.md` and the stubs are written, ALWAYS chain into the
+After `problem-set.typ` and the stubs are written, ALWAYS chain into the
 `examples-to-tests` skill for the same prob-set(s) — invoke it via the Skill
 tool (`skill: "examples-to-tests"`) with the prob-set path(s) as args. That
 skill reads the examples you just wrote and produces `tests/` + `test_probNN.py`.
 Do this automatically; don't wait for the user to ask. Skip only if the user
-explicitly said "no tests" / "just the markdown".
+explicitly said "no tests" / "just the problem set".
 
 ## Rules
 
@@ -246,7 +248,7 @@ explicitly said "no tests" / "just the markdown".
 6. **Keep param names** exactly as given, and **type-hint every param and the
    return** (see "Rules for stubs"). The function NAME is always `probNN`, whatever
    the problem calls it.
-7. **Starter code** — if a problem asks to "add comments to existing code", include the full code block under a `### Starter Code` section
+7. **Starter code** — if a problem asks to "add comments to existing code", include the full code block under a `== Starter Code` section
 8. **Diagrams in Mermaid** — when a problem has a picture or describes a structure
    (a linked list with a cycle, a tree, a graph), draw it as a ```` ```mermaid ````
    block, not an image link or ASCII art. Put it inside the example it belongs to,

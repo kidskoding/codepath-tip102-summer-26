@@ -14,3 +14,13 @@ wheels/
 .claude/settings.local.json
 
 activate/
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml
+
+problem-set.pdf
+
+problem-sets.pdf

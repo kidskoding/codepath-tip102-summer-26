@@ -1,6 +1,6 @@
 ---
 name: examples-to-tests
-description: Use when asked to turn a problem set's examples into pytest tests, generate test files, or "write tests for these problems". Reads the Input/Output examples from a prob-set's problem-set.md and writes test_probNN.py files into a tests/ folder inside that prob-set (week-XX/day-XX/prob-set-XX/tests/), one per problem. Triggers on "make tests", "turn examples into tests", "generate test files", "test_probNN".
+description: Use when asked to turn a problem set's examples into pytest tests, generate test files, or "write tests for these problems". Reads the Input/Output examples from a prob-set's problem-set.typ and writes test_probNN.py files into a tests/ folder inside that prob-set (week-XX/day-XX/prob-set-XX/tests/), one per problem. Triggers on "make tests", "turn examples into tests", "generate test files", "test_probNN".
 ---
 
 # Examples → Tests
@@ -11,7 +11,7 @@ Turn the worked examples in a problem set into runnable pytest files, one `test_
 
 ## Cover EVERY problem (do this first)
 
-Enumerate every `## Problem N` heading in `problem-set.md`. Produce one test per
+Enumerate every `= Problem N` heading in `problem-set.typ`. Produce one test per
 problem, NOT one per existing `probNN.py` — a problem with no solution file yet
 still gets a test.
 
@@ -49,7 +49,7 @@ week-XX/day-XX/prob-set-XX/
     test_probNN.py
 ```
 `probNN` ↔ `test_probNN` (zero-padded, matching the source file). Run a whole
-set with one path: `uv run pytest week-XX/day-XX/prob-set-XX`.
+set with one path: `just test week-XX/day-XX/prob-set-XX`.
 
 ## conftest.py (copy verbatim)
 
@@ -115,8 +115,8 @@ import pytest
 from probNN import probNN
 
 @pytest.mark.parametrize("arg, expected", [
-    (input1, expected1),   # example from problem-set.md
-    (input2, expected2),   # example from problem-set.md
+    (input1, expected1),   # example from problem-set.typ
+    (input2, expected2),   # example from problem-set.typ
     (empty,  expected_e),  # edge case (see below), answer computed by hand
     (single, expected_s),  # edge case
 ])
@@ -137,7 +137,7 @@ Rules:
 - Import `probNN` from `probNN` — the function is named after the problem number, not
   whatever the problem text calls it (see `format-problem-set`). Exceptions: class-def
   problems (methods keep their names) and two-function problems (both keep theirs).
-- One parametrize row per Input/Output example in `problem-set.md`, using the real values, not paraphrases — then add the edge-case rows below.
+- One parametrize row per Input/Output example in `problem-set.typ`, using the real values, not paraphrases — then add the edge-case rows below.
 - Test function is named `test_probNN` matching the file.
 - `parametrize` is the one pytest feature to use here (for per-case failure isolation). Still no other fixtures and no speculative test scaffolding.
 
@@ -209,7 +209,7 @@ def test_prob04(a_vals, b_vals, expected):
 
 Run and confirm implemented ones pass and unwritten ones **skip**:
 ```bash
-uv run pytest week-XX/day-XX/prob-set-XX -q
+just test week-XX/day-XX/prob-set-XX
 ```
 Expected output shape: `N passed, M skipped`. A `skipped` test = its `probNN.py` is
 still a bare `pass` stub — that's correct, the solution just isn't written yet. You

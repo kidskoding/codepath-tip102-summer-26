@@ -1,2 +1,10 @@
 def prob01():
-    pass
+    flights = {
+        "LAX": "JFK",
+        "JFK": ["DFW", "LAX"],
+        "ATL": "DFW",
+        "DFW": ["ATL", "JFK"]
+    }
+
+    return flights
+
