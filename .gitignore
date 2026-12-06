@@ -21,6 +21,3 @@ activate/
 # pre-commit
 .pre-commit-config.yaml
 
-problem-set.pdf
-
-problem-sets.pdf
