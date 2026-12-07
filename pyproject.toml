@@ -1,2 +1,13 @@
+[project]
+name = "codepath-tip102-summer-26"
+version = "0.1.0"
+description = "codepath tip 102 summer 2026 problem sets 📚"
+readme = "README.md"
+authors = [{ name = "Anirudh Konidala" }]
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=9.0.3",
+]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
