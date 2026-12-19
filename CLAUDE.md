@@ -2,6 +2,11 @@
 
 CodePath TIP-102 Summer 2026 — weekly problem sets in Python.
 
+## No Code From Claude
+
+Claude never writes or edits code in this repo: no solutions, no tests, no stubs, no fixes.
+The user writes all of it. Claude may explain, give hints, review, and run tests through `just`.
+
 ## Project Structure
 
 ```
@@ -21,11 +26,11 @@ Tests live in a `tests/` folder INSIDE each prob-set. Run one set with one path:
 
 ```bash
 just test week-05/day-01/prob-set-01
-just test-all    # every set, one pytest run each, 10s limit per set
+just t 5                               # one problem (also 05, prob05, prob05.py), run from inside its prob-set
+just test-all
 ```
 
-Run tests per prob-set, NOT the whole repo — one `pytest` at the root
-collides on duplicate `test_probNN.py` module names across sets.
+Run tests per prob-set, NOT the whole repo — one `pytest` at the root collides on duplicate `test_probNN.py` module names across sets.
 Each `tests/` has a `conftest.py` that puts the parent prob-set dir on `sys.path`,
 so tests import `from probNN import probNN` (and `from references import Node`) with
 no manual path setup. That conftest also reports unwritten solutions as **skipped**:
@@ -40,14 +45,15 @@ Shared classes (`Node`, `Villager`, `Player`, …) live in one central repo-root
 
 ## Python Version
 
-No venv. The `justfile` gets Python and pytest from Nix (`nix shell nixpkgs#python3Packages.pytest`),
-so the version is whatever nixpkgs ships.
+The `justfile` calls plain `pytest` from PATH, so it works without Nix. Get pytest one of two ways:
+- With Nix: `devenv shell` (from `devenv.nix`) gives a Python with pytest, no venv.
+- Without Nix: install it from `pyproject.toml`, e.g. `uv sync` then activate `.venv`.
 
 The repo holds solutions and tests only — no problem statements.
 
 ## Key Rules
 
-- Run tests through `just` — no `uv run`, no `.venv`
+- Run tests through `just`, with pytest on PATH (inside `devenv shell` or an activated `.venv`)
 - Zero-padded directory names only (`week-01` not `week-1`)
 - One function per `probXX.py` file matching the problem signature exactly
 - Skip `probXX.py` for debugging/review problems (no implementation file needed); delete if one already exists
