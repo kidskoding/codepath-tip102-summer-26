@@ -2,6 +2,7 @@
 __pycache__/
 .pytest_cache/
 *.py[oc]
+.ruff_cache/
 build/
 dist/
 wheels/
