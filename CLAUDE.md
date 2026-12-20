@@ -10,7 +10,7 @@ The user writes all of it. Claude may explain, give hints, review, and run tests
 ## Project Structure
 
 ```
-references/              # central shared classes: Node, Villager, Player, ...
+references/              # central shared classes: Node, TreeNode, Villager, Player; UPI.md checklist
 week-XX/
   day-XX/
     prob-set-XX/         # solution files: prob01.py, prob02.py, ...
@@ -25,9 +25,9 @@ Directories use zero-padded numbers: `week-01`, `day-01`, `prob-set-01`.
 Tests live in a `tests/` folder INSIDE each prob-set. Run one set with one path:
 
 ```bash
-just test week-05/day-01/prob-set-01
-just t 5                               # one problem (also 05, prob05, prob05.py), run from inside its prob-set
-just test-all
+just test week-05/day-01/prob-set-01 # run all problems within a problem set
+just test prob05.py # one problem (also 05, prob05, prob05.py), run from inside its prob-set
+just test-all # run all problems against their test cases
 ```
 
 Run tests per prob-set, NOT the whole repo — one `pytest` at the root collides on duplicate `test_probNN.py` module names across sets.
@@ -49,7 +49,13 @@ The `justfile` calls plain `pytest` from PATH, so it works without Nix. Get pyte
 - With Nix: `devenv shell` (from `devenv.nix`) gives a Python with pytest, no venv.
 - Without Nix: install it from `pyproject.toml`, e.g. `uv sync` then activate `.venv`.
 
+`devenv shell` installs a pre-commit hook that runs `ruff format` on staged Python files.
+If it reformats a file, the commit stops: re-stage and commit again.
+
 The repo holds solutions and tests only — no problem statements.
+
+`README.md` maps week N to Unit N (names from the user), day 1/2 to Sessions 1/2, and links each session to
+https://guides.codepath.org/compsci/TIP102-Unit-N-Session-S. That wiki's unit order predates the 2026 course and may not match it.
 
 ## Key Rules
 

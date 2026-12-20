@@ -12,7 +12,7 @@ wheels/
 .venv
 
 # Local Claude settings (machine-specific paths)
-.claude/settings.local.json
+.claude/
 
 activate/
 
